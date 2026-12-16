@@ -1,0 +1,25 @@
+# PostgreSQL + Redis for running the Lab 06 app by hand (the checks start their own with Testcontainers).
+# RAM: about 512 MB. App: jdbc:postgresql://localhost:5435/accounts (lab / lab-local, dummy local values),
+# Redis localhost:6379 (no password: local lab only). Look inside: docker compose exec redis redis-cli
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: accounts
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab-local
+    ports: ["5435:5432"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d accounts"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:8.6.10-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]  # see COURSE 5: never evict idempotency keys
+    ports: ["6379:6379"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20

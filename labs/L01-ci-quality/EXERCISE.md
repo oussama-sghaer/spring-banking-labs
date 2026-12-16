@@ -26,7 +26,7 @@ the scanner, and fix it. At the end, every push to the repository is built, test
      (`if: always()`).
    - Checks: `GithubActionsCheck`.
 2. **GitLab CI** — create `.gitlab-ci.yml` at the root with stages `build`, `test`, `quality`,
-   image `eclipse-temurin:21-jdk`, a Gradle cache, JUnit reports in `artifacts:reports:junit`, and a
+   image `eclipse-temurin:21.0.13_9-jdk-noble` (exact tag, never a floating one), a Gradle cache, JUnit reports in `artifacts:reports:junit`, and a
    quality job that runs `dependencyCheckAnalyze`. Checks: `GitlabAndJenkinsCheck`.
 3. **Jenkins** — create `labs/L01-ci-quality/Jenkinsfile`: declarative pipeline, Docker agent with
    Java 21, stages `Build`, `Test`, `Quality`, and `post { always { junit ... } }`.

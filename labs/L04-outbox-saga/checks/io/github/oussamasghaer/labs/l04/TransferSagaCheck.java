@@ -44,9 +44,9 @@ class TransferSagaCheck {
         assertThat(commands).as("a DEBIT command keyed by the transferId").hasSize(1);
         assertThat(type(commands.get(0))).isEqualTo("DEBIT");
         assertThat((String) JsonPath.read(commands.get(0).value(), "$.accountId")).isEqualTo(from);
-        assertThat(SagaLab.count("select count(*) from outbox where aggregate_id = ?", id))
+        assertThat(SagaLab.count("select count(*) from outbox where aggregate_id::text = ?", id))
                 .as("outbox row written for the transfer").isPositive();
-        assertThat(SagaLab.count("select count(*) from outbox where aggregate_id = ? and published_at is null", id))
+        assertThat(SagaLab.count("select count(*) from outbox where aggregate_id::text = ? and published_at is null", id))
                 .as("relay marks rows as published after Kafka acknowledged them").isZero();
     }
 
@@ -109,7 +109,7 @@ class TransferSagaCheck {
                 Map.of("X-Chaos", "fail-after-outbox-insert"));
         assertThat(response.statusCode()).isEqualTo(500);
 
-        assertThat(SagaLab.count("select count(*) from outbox where payload like '%' || ? || '%'", from))
+        assertThat(SagaLab.count("select count(*) from outbox where payload::text like '%' || ? || '%'", from))
                 .as("outbox insert rolled back with the transfer").isZero();
         assertThat(SagaLab.count("select count(*) from transfer where from_account = ?", from)).isZero();
     }

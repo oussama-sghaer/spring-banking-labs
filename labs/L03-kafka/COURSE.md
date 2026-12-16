@@ -80,14 +80,16 @@ are `String` by default: you parse JSON yourself, so you decide what happens wit
 @KafkaListener(topics = "payments.requested")
 void onPaymentRequested(ConsumerRecord<String, String> record) {
     PaymentRequested event = parse(record.value());       // throws on bad JSON -> error handler
-    if (!processed.markIfNew(event.paymentId())) {
+    if (processed.contains(event.paymentId())) {
         return;                                          // duplicate delivery: no effect
     }
     if (event.amountMinor() <= 0) {
         kafka.send("payments.rejected", record.key(), toJson(new Rejected(event.paymentId(), "amount must be positive")));
         return;
     }
-    kafka.send("payments.booked", event.debitAccount(), toJson(Booked.from(event, Instant.now())));
+    kafka.send("payments.booked", event.debitAccount(), toJson(Booked.from(event, Instant.now()))).join();
+    processed.add(event.paymentId());                     // mark only after the send succeeded:
+                                                         // marking first would drop the booking on a retry
 }
 ```
 
@@ -108,7 +110,8 @@ DefaultErrorHandler errorHandler(KafkaTemplate<String, String> template) {
 ```
 
 Spring Boot wires a single `DefaultErrorHandler` bean into the listener container. Name the DLT
-explicitly: the default name has changed between Spring Kafka versions. The DLT record keeps the
+explicitly: `DeadLetterPublishingRecoverer` defaults to `<topic>.DLT`, while `@RetryableTopic` uses
+`<topic>-dlt`; mixing them up is a classic "where did my message go" bug. The DLT record keeps the
 original value and gets headers with the exception class and message, which is what an operator needs.
 
 ### 4.4 Idempotency, properly

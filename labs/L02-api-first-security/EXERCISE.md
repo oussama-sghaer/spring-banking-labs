@@ -8,6 +8,8 @@ and every response matches the contract.
 
 ## Before you start
 
+- Ports: this lab and the LedgerFlow stack use the same host ports (8180, 9092). Run
+  `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md`.
 - Docker Desktop running. `docker compose up -d` here starts Keycloak on http://localhost:8180
   (admin console login admin/admin, local only). Look at realm `ledgerflow`: roles, client

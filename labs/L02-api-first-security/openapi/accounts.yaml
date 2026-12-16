@@ -1,0 +1,124 @@
+openapi: 3.1.0
+info:
+  title: LedgerFlow Accounts API
+  version: 1.0.0
+  description: >
+    Read-only account API for Lab 02. This file is the contract: code is generated from it and the
+    checks validate every response against it. Customers see only their own accounts; back-office
+    staff see all accounts.
+servers:
+  - url: http://localhost:8080
+security:
+  - bearerAuth: []
+tags:
+  - name: Accounts
+paths:
+  /api/v1/me/accounts:
+    get:
+      tags: [Accounts]
+      operationId: listMyAccounts
+      summary: Accounts of the signed-in customer (role customer)
+      responses:
+        "200":
+          description: The customer's accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Account" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /api/v1/accounts:
+    get:
+      tags: [Accounts]
+      operationId: listAccounts
+      summary: All accounts, paginated (role back-office)
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: One page of accounts
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AccountPage" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /api/v1/accounts/{accountId}:
+    get:
+      tags: [Accounts]
+      operationId: getAccount
+      summary: One account (back-office, or the customer who owns it)
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema: { type: string, pattern: "^ACC-[0-9]{6}$" }
+      responses:
+        "200":
+          description: The account
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Account:
+      type: object
+      additionalProperties: false
+      required: [accountId, customerId, iban, currency, accountType, name]
+      properties:
+        accountId: { type: string, pattern: "^ACC-[0-9]{6}$", examples: [ACC-000001] }
+        customerId: { type: string, pattern: "^CUS-[0-9]{5}$", examples: [CUS-00001] }
+        iban: { type: string, pattern: "^[A-Z]{2}[0-9]{2}[A-Z0-9]{8,30}$" }
+        currency: { type: string, pattern: "^[A-Z]{3}$" }
+        accountType: { type: string, enum: [CURRENT, SAVINGS] }
+        name: { type: string }
+    AccountPage:
+      type: object
+      additionalProperties: false
+      required: [content, page, size, totalElements]
+      properties:
+        content:
+          type: array
+          items: { $ref: "#/components/schemas/Account" }
+        page: { type: integer, minimum: 0 }
+        size: { type: integer, minimum: 1 }
+        totalElements: { type: integer, minimum: 0 }
+    Problem:
+      description: RFC 9457 problem details
+      type: object
+      required: [status, title]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+  responses:
+    BadRequest:
+      description: Invalid parameter
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Unauthorized:
+      description: Missing or invalid token
+    Forbidden:
+      description: Valid token, but not allowed
+    NotFound:
+      description: No such account
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }

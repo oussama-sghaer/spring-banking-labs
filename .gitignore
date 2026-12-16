@@ -1,0 +1,30 @@
+# Build output
+build/
+target/
+.gradle/
+out/
+node_modules/
+dist/
+.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local secrets and environment
+.env
+*.local.yml
+
+# Large downloaded datasets (fetched by scripts, never committed)
+data/raw/
+**/assets/raw/
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db

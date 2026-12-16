@@ -1,0 +1,51 @@
+# Spring Banking Labs
+
+Hands-on labs, one per topic, that I am working through from December 2026 to March 2027 while building
+[LedgerFlow](https://github.com/oussama-sghaer/ledgerflow), an open-source payments and ledger platform.
+Each lab has a short course, an exercise, ready-made banking data, automated checks and my own results.
+
+## How a lab is organised
+
+| File | What it is |
+|---|---|
+| `COURSE.md` | The concepts from zero, examples, common mistakes and interview questions |
+| `EXERCISE.md` | What to build, step by step, and how to know it is done |
+| `assets/` | Input data (synthetic or public datasets) and fixtures |
+| `checks/` | Tests that fail until the exercise is done |
+| `README.md` | My results, measurements and what I learned |
+
+## Progress
+
+| # | Lab | Status | Result |
+|---|---|---|---|
+| L01 | CI and code quality (GitHub Actions, GitLab CI, Jenkins, SonarQube, OWASP) | planned | |
+| L02 | API-first with OpenAPI, Keycloak security and contract tests | planned | |
+| L03 | Kafka fundamentals, idempotent consumers, dead-letter topics | planned | |
+| L04 | Transactional outbox and sagas with failure injection | planned | |
+| L05 | RabbitMQ, ActiveMQ/JMS and Spring Integration | planned | |
+| L06 | Redis: caching, rate limiting, idempotency keys | planned | |
+| L07 | Testing toolbox: Testcontainers, Mockito, Cucumber | planned | |
+| L08 | Spring Batch and ISO 20022 statement parsing | planned | |
+| L09 | Oracle/PL-SQL, SQL Server, MySQL, Flyway vs Liquibase, SQL tuning | planned | |
+| L10 | API styles: WebFlux, GraphQL, SOAP, Jakarta EE | planned | |
+| L11 | CQRS read models with MongoDB and Elasticsearch | planned | |
+| L12 | Kubernetes, Helm and OpenShift | planned | |
+| L13 | Observability: Prometheus, Grafana, OpenTelemetry, ELK | planned | |
+| L14 | Cloud: Terraform on Azure AKS, Azure Functions, Ansible, AWS ECS | planned | |
+| L15 | Performance: load testing, JFR, virtual threads | planned | |
+| L16 | Spring AI: natural-language search over transactions | planned | |
+
+## Run
+
+Requirements: Java 21, Docker Desktop. Each lab's `EXERCISE.md` lists its commands.
+
+```bash
+./gradlew projects        # list labs that have code
+./gradlew :L03-kafka:test # run one lab's checks
+```
+
+All data in this repository is synthetic or comes from public datasets listed in each lab. No real customer data.
+
+## Licence
+
+MIT

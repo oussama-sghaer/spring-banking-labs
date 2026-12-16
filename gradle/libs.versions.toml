@@ -1,0 +1,16 @@
+# Exact versions only (no ranges). Checked against Maven Central on 2026-12-16.
+[versions]
+java = "21"
+spring-boot = "4.2.0"
+spring-dependency-management = "1.1.7"
+spring-cloud = "2026.0.0"
+testcontainers = "2.0.5"
+archunit = "1.5.1"
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+
+[libraries]
+testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
+archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }

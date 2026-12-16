@@ -20,7 +20,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 |---|---|---|---|
 | L01 | CI and code quality (GitHub Actions, GitLab CI, Jenkins, SonarQube, OWASP) | ready to start | |
 | L02 | API-first with OpenAPI, Keycloak security and contract tests | ready to start | |
-| L03 | Kafka fundamentals, idempotent consumers, dead-letter topics | planned | |
+| L03 | Kafka fundamentals, idempotent consumers, dead-letter topics | ready to start | |
 | L04 | Transactional outbox and sagas with failure injection | planned | |
 | L05 | RabbitMQ, ActiveMQ/JMS and Spring Integration | planned | |
 | L06 | Redis: caching, rate limiting, idempotency keys | planned | |

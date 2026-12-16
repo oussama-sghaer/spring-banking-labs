@@ -18,7 +18,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 
 | # | Lab | Status | Result |
 |---|---|---|---|
-| L01 | CI and code quality (GitHub Actions, GitLab CI, Jenkins, SonarQube, OWASP) | planned | |
+| L01 | CI and code quality (GitHub Actions, GitLab CI, Jenkins, SonarQube, OWASP) | ready to start | |
 | L02 | API-first with OpenAPI, Keycloak security and contract tests | planned | |
 | L03 | Kafka fundamentals, idempotent consumers, dead-letter topics | planned | |
 | L04 | Transactional outbox and sagas with failure injection | planned | |

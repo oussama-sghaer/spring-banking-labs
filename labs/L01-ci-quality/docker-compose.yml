@@ -1,0 +1,18 @@
+# Local SonarQube for Lab 01. RAM: about 2 GB. UI: http://localhost:9000 (admin/admin on first login).
+services:
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"   # local single-node use only
+    volumes:
+      - sonar-data:/opt/sonarqube/data
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9000/api/system/status | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+volumes:
+  sonar-data:

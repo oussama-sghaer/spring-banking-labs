@@ -1,0 +1,15 @@
+# PostgreSQL for running the Lab 07 app by hand (the checks start their own with Testcontainers).
+# RAM: about 256 MB. App: jdbc:postgresql://localhost:5434/payments (lab / lab-local, dummy local values).
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab-local
+    ports: ["5434:5432"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d payments"]
+      interval: 5s
+      retries: 20

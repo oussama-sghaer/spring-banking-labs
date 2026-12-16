@@ -24,7 +24,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | L04 | Transactional outbox and sagas with failure injection | ready to start | |
 | L05 | RabbitMQ, ActiveMQ/JMS and Spring Integration | planned | |
 | L06 | Redis: caching, rate limiting, idempotency keys | planned | |
-| L07 | Testing toolbox: Testcontainers, Mockito, Cucumber | planned | |
+| L07 | Testing toolbox: Testcontainers, Mockito, Cucumber | ready to start | |
 | L08 | Spring Batch and ISO 20022 statement parsing | planned | |
 | L09 | Oracle/PL-SQL, SQL Server, MySQL, Flyway vs Liquibase, SQL tuning | planned | |
 | L10 | API styles: WebFlux, GraphQL, SOAP, Jakarta EE | planned | |

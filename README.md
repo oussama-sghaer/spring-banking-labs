@@ -31,7 +31,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | L11 | CQRS read models with MongoDB and Elasticsearch | ready to start | |
 | L12 | Kubernetes, Helm and OpenShift | ready to start | |
 | L13 | Observability: Prometheus, Grafana, OpenTelemetry, ELK | ready to start | |
-| L14 | Cloud: Terraform on Azure AKS, Azure Functions, Ansible, AWS ECS | planned | |
+| L14 | Cloud: Terraform on Azure AKS, Azure Functions, Ansible, AWS ECS | ready to start | |
 | L15 | Performance: load testing, JFR, virtual threads | planned | |
 | L16 | Spring AI: natural-language search over transactions | planned | |
 

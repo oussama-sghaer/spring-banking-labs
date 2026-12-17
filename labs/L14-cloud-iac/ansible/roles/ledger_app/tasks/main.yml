@@ -1,0 +1,11 @@
+---
+# TODO(L14): write the tasks of this role (EXERCISE.md, step 4). Every task has a name, uses a
+# fully-qualified module (ansible.builtin.*), and is idempotent (a second run reports changed=0).
+#
+# 1. Install the packages in ledger_app_packages (refresh the apt cache when it is older than an hour).
+# 2. Create the system group and user ledger_app_user: no login shell, home ledger_app_home.
+# 3. Create ledger_app_home (owner ledger_app_user, 0750) and ledger_app_config_dir (root:ledger_app_user, 0750).
+# 4. Render templates/app.env.j2 to ledger_app_config_dir/app.env: root:ledger_app_user, 0640, no_log (it holds
+#    a password), notify "Restart ledger".
+# 5. Render templates/ledger.service.j2 to /etc/systemd/system/ledger.service (0644), notify "Restart ledger".
+[]

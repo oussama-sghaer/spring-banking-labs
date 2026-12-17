@@ -1,0 +1,10 @@
+---
+ledger_app_user: ledger
+ledger_app_home: /opt/ledger
+ledger_app_config_dir: /etc/ledger
+ledger_app_packages:
+  - openjdk-21-jre-headless
+ledger_app_profile: prod
+ledger_app_port: 8080
+# Local dummy, labelled as such. A real value goes into an ansible-vault file (COURSE.md, 3.5).
+ledger_app_db_password: lab14-dummy-not-a-secret

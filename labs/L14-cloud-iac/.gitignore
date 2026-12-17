@@ -1,0 +1,7 @@
+# Terraform working files: providers, state and plans never go into git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars

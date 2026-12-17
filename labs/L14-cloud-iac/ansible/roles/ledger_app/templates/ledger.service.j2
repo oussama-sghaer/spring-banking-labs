@@ -1,0 +1,19 @@
+# Managed by Ansible (role ledger_app).
+[Unit]
+Description=LedgerFlow ledger service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ ledger_app_user }}
+Group={{ ledger_app_user }}
+EnvironmentFile={{ ledger_app_config_dir }}/app.env
+WorkingDirectory={{ ledger_app_home }}
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=75 -jar {{ ledger_app_home }}/app.jar
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths={{ ledger_app_home }}
+
+[Install]
+WantedBy=multi-user.target

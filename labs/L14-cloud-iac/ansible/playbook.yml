@@ -1,0 +1,7 @@
+---
+- name: Provision a VM to run the ledger service
+  hosts: ledger
+  become: true
+  gather_facts: true
+  roles:
+    - role: ledger_app

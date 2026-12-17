@@ -1,0 +1,7 @@
+---
+- name: Restart ledger
+  ansible.builtin.systemd_service:
+    name: ledger
+    state: restarted
+    daemon_reload: true
+  when: ansible_facts.service_mgr == "systemd"

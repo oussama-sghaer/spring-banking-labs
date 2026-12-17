@@ -1,0 +1,92 @@
+# Lab 13 observability stack. Start it before the checks:  docker compose up -d --wait   (first pull about 3 GB)
+# RAM: Prometheus 256 MB + Grafana 256 MB + Collector 256 MB + Jaeger 512 MB + Elasticsearch 1 GB + Logstash 1 GB
+#      = about 3.3 GB; + Kibana 1 GB with --profile kibana. Images checked on Docker Hub 2026-12-17.
+# LOCAL ONLY: Grafana admin/admin, Elasticsearch without security, every port bound to 127.0.0.1.
+# The app runs on the host (port 8093): Prometheus scrapes it at host.docker.internal:8093, the app sends traces to the
+# Collector on localhost:4318, and Logstash reads its log file from ./build/logs.
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--web.enable-lifecycle", "--storage.tsdb.retention.time=2d"]
+    volumes:
+      - ./stack/prometheus:/etc/prometheus:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:9090:9090"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9090/-/ready"]
+      interval: 5s
+      retries: 20
+  grafana:
+    image: grafana/grafana:13.3.3
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin          # local dummy
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ./stack/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./stack/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    mem_limit: 256m
+    depends_on:
+      prometheus: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 5s
+      retries: 30
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0         # Jaeger v2 all-in-one, in-memory storage; receives OTLP from the Collector
+    ports: ["127.0.0.1:16686:16686"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:13133/status"]
+      interval: 5s
+      retries: 20
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./stack/otel/config.yaml:/etc/otelcol/config.yaml:ro
+    ports: ["127.0.0.1:4317:4317", "127.0.0.1:4318:4318"]
+    mem_limit: 256m
+    depends_on:
+      jaeger: { condition: service_healthy }
+    # The image is distroless (no shell, no wget): compose waits on the health_check extension through Jaeger's start,
+    # and the checks probe http://localhost:4318 themselves.
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["127.0.0.1:9202:9200"]               # 9202: L11 uses 9200 and LedgerFlow 9201
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'"]
+      interval: 10s
+      retries: 30
+  logstash:
+    image: logstash:9.5.7
+    environment:
+      LS_JAVA_OPTS: "-Xms256m -Xmx512m"
+      XPACK_MONITORING_ENABLED: "false"
+    volumes:
+      - ./stack/logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./build/logs:/logs:ro
+    ports: ["127.0.0.1:9600:9600"]
+    mem_limit: 1g
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9600/_node/pipelines/main"]
+      interval: 10s
+      retries: 30
+  kibana:
+    profiles: [kibana]
+    image: kibana:9.5.7
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    ports: ["127.0.0.1:5601:5601"]
+    mem_limit: 1g
+    depends_on:
+      elasticsearch: { condition: service_healthy }

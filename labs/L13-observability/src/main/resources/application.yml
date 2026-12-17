@@ -1,0 +1,11 @@
+# Lab 13. The checks run the app on port 8093 (Prometheus scrapes host.docker.internal:8093) and write the log file
+# below, which Logstash reads through the bind mount in docker-compose.yml. The path is relative to this lab folder:
+# Gradle runs the app and the checks with the project directory as working directory.
+server:
+  port: 8093
+spring:
+  application:
+    name: l13-payments
+logging:
+  file:
+    name: build/logs/l13-payments.log

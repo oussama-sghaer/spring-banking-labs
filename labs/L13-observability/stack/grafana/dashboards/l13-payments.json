@@ -1,0 +1,20 @@
+{
+  "uid": "l13-payments",
+  "title": "L13 payments",
+  "schemaVersion": 41,
+  "time": { "from": "now-15m", "to": "now" },
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP requests per second (provided example)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (uri, status) (rate(http_server_requests_seconds_count{application=\"l13-payments\"}[1m]))" }
+      ]
+    }
+  ],
+  "description": "TODO (EXERCISE.md step 7): add a panel for payments per outcome (ledgerflow_payments_total) and one for the p95 latency of POST /api/v1/payments (histogram_quantile over http_server_requests_seconds_bucket)."
+}

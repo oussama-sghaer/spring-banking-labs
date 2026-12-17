@@ -1,0 +1,15 @@
+# Lab 13 Prometheus (provided). Scrapes the app on the host every 5 s and loads every rule file in rules/.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+rule_files:
+  - /etc/prometheus/rules/*.yml
+scrape_configs:
+  - job_name: l13-app
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8093"]
+        labels: { application: l13-payments }
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

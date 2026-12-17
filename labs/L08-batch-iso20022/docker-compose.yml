@@ -1,0 +1,16 @@
+# PostgreSQL for running the Lab 08 job by hand (the checks start their own with Testcontainers).
+# RAM: about 256 MB. App: jdbc:postgresql://localhost:5436/recon (lab / lab-local, dummy local values).
+# Look inside: docker compose exec postgres psql -U lab -d recon -c "select * from batch_step_execution"
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: recon
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab-local
+    ports: ["5436:5432"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d recon"]
+      interval: 5s
+      retries: 20

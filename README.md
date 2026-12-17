@@ -25,7 +25,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | L05 | RabbitMQ, ActiveMQ/JMS and Spring Integration | ready to start | |
 | L06 | Redis: caching, rate limiting, idempotency keys | ready to start | |
 | L07 | Testing toolbox: Testcontainers, Mockito, Cucumber | ready to start | |
-| L08 | Spring Batch and ISO 20022 statement parsing | planned | |
+| L08 | Spring Batch and ISO 20022 statement parsing | ready to start | |
 | L09 | Oracle/PL-SQL, SQL Server, MySQL, Flyway vs Liquibase, SQL tuning | planned | |
 | L10 | API styles: WebFlux, GraphQL, SOAP, Jakarta EE | planned | |
 | L11 | CQRS read models with MongoDB and Elasticsearch | planned | |

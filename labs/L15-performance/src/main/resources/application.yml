@@ -1,0 +1,16 @@
+# Lab 15. A deliberately small Tomcat pool (like a pod with a tight thread budget) in front of a 100 ms legacy call.
+server:
+  port: 8095
+  tomcat:
+    threads:
+      max: 20                 # provided: do not raise it, the point is to do more with the same pool
+    accept-count: 1000        # queue instead of refusing connections while all threads are busy
+spring:
+  application:
+    name: l15-performance
+  threads:
+    virtual:
+      enabled: false          # EXERCISE step 2
+l15:
+  core:
+    latency-ms: 100

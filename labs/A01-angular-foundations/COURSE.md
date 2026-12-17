@@ -52,6 +52,10 @@ value** (`loading | error | ok`), so the template cannot show a spinner and an e
 If the query and the page are two separate signals, resetting the page on a new search changes two signals and
 fires two requests. Put everything that defines a request in one signal (`{ q, page }`) and change it once.
 
+`toObservable` also emits the signal's current value: a debounced search box emits `''` 300 ms after the page
+opens. If that resets the criteria, a user who clicked Next in the meantime is sent back to page 1 and a second
+request goes out. Change the criteria only when the query really changed.
+
 ### 3.3 Money
 
 Never use floating point for money: `0.29 * 100` is `28.999999999999996`. Keep integers in minor units from the

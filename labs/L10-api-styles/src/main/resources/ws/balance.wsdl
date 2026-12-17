@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lab 10 WSDL 1.1 (provided, contract-first). Spring Boot serves it as-is at /ws/balance.wsdl, and the schema
+     at /ws/balance-types.xsd, with spring.webservices.wsdl-locations=classpath:/ws (bean names = file names, which
+     is why the XSD is not called balance.xsd). Or let DefaultWsdl11Definition generate an equivalent one. -->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="https://ledgerflow.example/ws/balance"
+                  targetNamespace="https://ledgerflow.example/ws/balance">
+
+    <wsdl:types>
+        <xs:schema>
+            <xs:import namespace="https://ledgerflow.example/ws/balance" schemaLocation="balance-types.xsd"/>
+        </xs:schema>
+    </wsdl:types>
+
+    <wsdl:message name="GetBalanceRequest">
+        <wsdl:part name="GetBalanceRequest" element="tns:GetBalanceRequest"/>
+    </wsdl:message>
+    <wsdl:message name="GetBalanceResponse">
+        <wsdl:part name="GetBalanceResponse" element="tns:GetBalanceResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="BalancePort">
+        <wsdl:operation name="GetBalance">
+            <wsdl:input message="tns:GetBalanceRequest" name="GetBalanceRequest"/>
+            <wsdl:output message="tns:GetBalanceResponse" name="GetBalanceResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="BalancePortSoap11" type="tns:BalancePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="GetBalance">
+            <soap:operation soapAction=""/>
+            <wsdl:input name="GetBalanceRequest"><soap:body use="literal"/></wsdl:input>
+            <wsdl:output name="GetBalanceResponse"><soap:body use="literal"/></wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="BalanceService">
+        <wsdl:port binding="tns:BalancePortSoap11" name="BalancePortSoap11">
+            <soap:address location="http://localhost:8087/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

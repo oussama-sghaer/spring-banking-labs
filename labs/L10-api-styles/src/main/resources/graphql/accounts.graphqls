@@ -1,0 +1,34 @@
+# Lab 10 GraphQL contract (provided, do not change the names: the checks query them).
+# Spring for GraphQL loads every *.graphqls under classpath:graphql/ ; you write the controller.
+
+type Query {
+    "One account, or null when it does not exist (not an error)."
+    account(id: ID!): Account
+    "All accounts of one customer, in account id order; empty list for an unknown customer."
+    accountsByCustomer(customerId: ID!): [Account!]!
+}
+
+type Account {
+    id: ID!
+    customerId: ID!
+    iban: String!
+    currency: String!
+    type: String!
+    balance: Money!
+    "Oldest first (booked_at, then transaction id). first = page size, after = transactionId of the last item seen."
+    transactions(first: Int = 10, after: ID): [Transaction!]!
+}
+
+type Money {
+    "Minor units (cents). Int is 32-bit: enough for these assets; see COURSE.md 5 for real balances."
+    amountMinor: Int!
+    currency: String!
+}
+
+type Transaction {
+    id: ID!
+    bookedAt: String!
+    type: String!
+    amountMinor: Int!
+    counterpartyName: String
+}

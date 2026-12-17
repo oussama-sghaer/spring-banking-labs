@@ -1,0 +1,19 @@
+# Open Liberty running your JAX-RS WAR by hand (the checks start their own with Testcontainers).
+# Build the WAR first: ./gradlew :L10-api-styles:jakartaWar   (writes build/liberty/ledger.war)
+# Then: docker compose up -d ; curl http://localhost:9086/ledger/api/accounts/ACC-000001/balance
+# RAM: about 512 MB. The two Spring apps run on the host (8086 reactive + GraphQL, 8087 SOAP), not in compose.
+# Image: icr.io/appcafe/open-liberty (IBM's official Open Liberty images; Docker Hub's open-liberty stops at Java 17),
+# exact tag checked on icr.io 2026-12-17. "full" = every feature preinstalled; kernel-slim needs features.sh at build.
+services:
+  liberty:
+    image: icr.io/appcafe/open-liberty:26.0.0.11-full-java21-openj9-ubi-minimal
+    ports: ["9086:9080"]
+    volumes:
+      - ./liberty/server.xml:/config/server.xml:ro
+      - ./build/liberty/ledger.war:/config/apps/ledger.war:ro
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9080'"]
+      interval: 5s
+      retries: 40
+      start_period: 10s

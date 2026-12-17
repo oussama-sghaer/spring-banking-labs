@@ -1,0 +1,7 @@
+# Shared by both Lab 10 apps. The checks override lab.assets-dir with the absolute path of assets/.
+lab:
+  assets-dir: labs/L10-api-styles/assets
+spring:
+  graphql:
+    graphiql:
+      enabled: true          # http://localhost:8086/graphiql once you add spring-boot-starter-graphql

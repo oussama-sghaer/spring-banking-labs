@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lab 10 Open Liberty server (provided). Liberty loads only the features listed here: that is why it starts in
+     seconds. The checks and docker-compose.yml copy this file to /config/server.xml and the WAR to /config/apps/. -->
+<server description="L10 ledger JAX-RS">
+
+    <featureManager>
+        <feature>restfulWS-4.0</feature>   <!-- Jakarta RESTful Web Services 4.0 (Jakarta EE 11) -->
+        <feature>jsonb-3.0</feature>       <!-- records and POJOs to JSON -->
+        <feature>cdi-4.1</feature>         <!-- @ApplicationScoped, @Inject -->
+    </featureManager>
+
+    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="-1"/>
+
+    <webApplication location="ledger.war" contextRoot="/ledger"/>
+
+    <!-- Do not log request bodies; keep the default console format so "CWWKF0011I ... ready" is visible. -->
+    <logging consoleLogLevel="INFO"/>
+</server>

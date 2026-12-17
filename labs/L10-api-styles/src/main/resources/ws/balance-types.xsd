@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lab 10 SOAP contract (provided). Document/literal: one request element, one response element. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="https://ledgerflow.example/ws/balance"
+           targetNamespace="https://ledgerflow.example/ws/balance"
+           elementFormDefault="qualified">
+
+    <xs:element name="GetBalanceRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountId" type="tns:AccountId"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetBalanceResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="accountId" type="tns:AccountId"/>
+                <xs:element name="iban" type="xs:string"/>
+                <xs:element name="balanceMinor" type="xs:long"/>
+                <xs:element name="currency" type="tns:Currency"/>
+                <xs:element name="transactionCount" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:simpleType name="AccountId">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="ACC-[0-9]{6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Currency">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

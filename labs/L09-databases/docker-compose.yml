@@ -1,0 +1,44 @@
+# The four databases of Lab 09, for loading the 1M-row file and tuning by hand (the checks start their own).
+# Start ONE at a time:  docker compose --profile postgres up -d --wait   (or mysql, sqlserver, oracle)
+# RAM: postgres 256 MB, mysql 768 MB, sqlserver 2 GB, oracle 2 GB. Never all four on a 16 GB laptop with the IDE open.
+# All passwords are dummy local values (lab-local / Lab-local-1 for SQL Server's complexity rule).
+services:
+  postgres:
+    profiles: [postgres]
+    image: postgres:18.7-alpine
+    environment: { POSTGRES_DB: bank, POSTGRES_USER: lab, POSTGRES_PASSWORD: lab-local }
+    ports: ["5438:5432"]                      # jdbc:postgresql://localhost:5438/bank
+    volumes: ["./assets/raw:/load:ro"]
+    mem_limit: 256m
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U lab -d bank"], interval: 5s, retries: 20 }
+  mysql:
+    profiles: [mysql]
+    image: mysql:9.7.4                        # checked on Docker Hub 2026-12-17
+    environment: { MYSQL_DATABASE: bank, MYSQL_USER: lab, MYSQL_PASSWORD: lab-local, MYSQL_ROOT_PASSWORD: lab-local }
+    command: ["--local-infile=1"]
+    ports: ["3306:3306"]                      # jdbc:mysql://localhost:3306/bank
+    volumes: ["./assets/raw:/load:ro"]
+    mem_limit: 768m
+    healthcheck: { test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -ulab -plab-local --silent"], interval: 5s, retries: 30 }
+  sqlserver:
+    profiles: [sqlserver]
+    image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04   # checked on mcr.microsoft.com 2026-12-17
+    environment:
+      ACCEPT_EULA: ${MSSQL_ACCEPT_EULA:-N}    # read the licence first, then: MSSQL_ACCEPT_EULA=Y docker compose --profile sqlserver up -d
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: Lab-local-1
+    ports: ["1433:1433"]                      # jdbc:sqlserver://localhost:1433;encrypt=false;user=sa;password=Lab-local-1
+    volumes: ["./assets/raw:/load:ro"]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Lab-local-1 -Q 'select 1' -b -o /dev/null"]
+      interval: 10s
+      retries: 30
+  oracle:
+    profiles: [oracle]
+    image: gvenzl/oracle-free:23.26.4-slim-faststart               # checked on Docker Hub 2026-12-17
+    environment: { ORACLE_PASSWORD: lab-local, APP_USER: lab, APP_USER_PASSWORD: lab-local }
+    ports: ["1521:1521"]                      # jdbc:oracle:thin:@localhost:1521/FREEPDB1
+    volumes: ["./assets/raw:/load:ro"]
+    mem_limit: 2g
+    healthcheck: { test: ["CMD", "healthcheck.sh"], interval: 10s, retries: 30, start_period: 20s }

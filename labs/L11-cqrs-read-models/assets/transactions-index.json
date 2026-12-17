@@ -1,0 +1,17 @@
+{
+  "settings": { "number_of_shards": 1, "number_of_replicas": 0 },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "lineId":           { "type": "keyword" },
+      "paymentId":        { "type": "keyword" },
+      "accountId":        { "type": "keyword" },
+      "amountMinor":      { "type": "long" },
+      "currency":         { "type": "keyword" },
+      "bookedAt":         { "type": "date" },
+      "description":      { "type": "text", "analyzer": "standard" },
+      "counterpartyName": { "type": "text", "analyzer": "standard", "fields": { "raw": { "type": "keyword" } } },
+      "reversed":         { "type": "boolean" }
+    }
+  }
+}

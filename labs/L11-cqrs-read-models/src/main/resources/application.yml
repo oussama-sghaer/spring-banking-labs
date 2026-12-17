@@ -1,0 +1,7 @@
+# Lab 11. The checks override lab.events-file and lab.index-mapping with absolute paths and point the app at their
+# own MongoDB and Elasticsearch containers. Locally: docker compose up -d (MongoDB 27017, Elasticsearch 9200).
+server:
+  port: 8088
+lab:
+  events-file: labs/L11-cqrs-read-models/assets/events.jsonl
+  index-mapping: labs/L11-cqrs-read-models/assets/transactions-index.json

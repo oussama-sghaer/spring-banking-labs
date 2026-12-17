@@ -1,0 +1,41 @@
+# Lab 11 read-model stores for running the app by hand (the checks start their own with Testcontainers).
+# RAM: MongoDB 512 MB + Elasticsearch 1 GB (heap 512m) = about 1.5 GB; + Kibana 1 GB with --profile kibana.
+# Images checked on Docker Hub 2026-12-17. Elasticsearch 9.5.x matches the Java client Spring Boot 4.2.0 manages (9.5.6).
+# LOCAL ONLY: Elasticsearch security is DISABLED (no TLS, no password). Never expose port 9200 beyond localhost.
+services:
+  mongodb:
+    image: mongo:8.0.40
+    ports: ["127.0.0.1:27017:27017"]
+    mem_limit: 512m
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 30
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"          # local lab only, see the warning above
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["127.0.0.1:9200:9200"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s"]
+      interval: 10s
+      retries: 30
+  kibana:
+    # Optional: docker compose --profile kibana up -d, then http://localhost:5601 (Dev Tools console).
+    profiles: [kibana]
+    image: kibana:9.5.7
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    ports: ["127.0.0.1:5601:5601"]
+    mem_limit: 1g
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:5601/api/status | grep -q available"]
+      interval: 10s
+      retries: 30

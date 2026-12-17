@@ -1,0 +1,9 @@
+events (unique) 384
+events delivered (with duplicates) 393
+duplicates 9
+accounts 20
+payments booked 352
+payments reversed 12
+statement lines 362
+statement lines not reversed 350
+replay batch 50

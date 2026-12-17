@@ -21,7 +21,7 @@ services:
     ports: ["127.0.0.1:9200:9200"]
     mem_limit: 1g
     healthcheck:
-      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s"]
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'"]
       interval: 10s
       retries: 30
   kibana:

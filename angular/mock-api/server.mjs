@@ -9,7 +9,7 @@ import { cancelPayment, createPayment, onEvent, payments, publicView, resetPayme
 import { cors, json, problem, readBody, sleep } from './http.mjs';
 
 const DEFAULTS = { latencyMs: 0, tokenTtlSeconds: 300, refreshFails: false, failNextTransactions: 0,
-  failNextPayments: 0, slowQuery: null, slowMs: 0, statusDelayMs: 1500, cancelDelayMs: 600, dropStreamAfterEvents: 0 };
+  failNextPayments: 0, slowQuery: null, slowMs: 0, statusDelayMs: 1500, cancelDelayMs: 600, dropStreamAfterEvents: 0, failNextTickets: 0 };
 let config = { ...DEFAULTS };
 let log = [];
 const tickets = new Map();
@@ -56,6 +56,7 @@ function stream(req, res, url, id) {
   const payment = payments.get(id);
   const after = Number(req.headers['last-event-id'] ?? url.searchParams.get('lastEventId') ?? 0);
   res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
+  res.write(': connected\n\n'); // flush the headers now, so the browser fires "open"
   let sent = 0;
   const send = (event) => {
     res.write(`id: ${event.seq}\nevent: status\ndata: ${JSON.stringify({ paymentId: id, ...event })}\n\n`);
@@ -116,6 +117,10 @@ async function api(req, res, url, body) {
     return json(res, 201, result.body, { Location: `/api/v1/payments/${result.body.id}`, 'Idempotent-Replayed': String(result.replayed) });
   }
   if (req.method === 'POST' && path === '/api/v1/stream-tickets') {
+    if (config.failNextTickets > 0) {
+      config.failNextTickets--;
+      return problem(res, 503, 'Service unavailable', 'Please try again');
+    }
     const payment = payments.get(body.paymentId);
     if (!payment || payment.owner !== user.username) return problem(res, 404, 'Not found', 'Unknown payment');
     const ticket = randomUUID();
@@ -143,6 +148,8 @@ async function hooks(req, res, url, body) {
   if (url.pathname === '/__mock/config') { config = { ...config, ...body }; return json(res, 200, config); }
   if (url.pathname === '/__mock/reset') {
     config = { ...DEFAULTS }; log = []; tickets.clear(); resetAuth(); resetPayments();
+    for (const open of streams) open.destroy();
+    streams.clear();
     return json(res, 200, {});
   }
   if (url.pathname === '/__mock/state') return json(res, 200, { openStreams: streams.size, payments: payments.size });

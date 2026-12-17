@@ -34,6 +34,14 @@ export class AuthService {
     this.accessToken.set(tokens.access_token);
   }
 
+  /**
+   * Exchanges the refresh token for a new access token and returns it (lab A03: single-flight, rotation).
+   * Rejects when the refresh fails; the caller then signs the user out.
+   */
+  refresh(): Promise<string> {
+    throw new Error('TODO(A03): AuthService.refresh');
+  }
+
   logout(): void {
     this.accessToken.set(null);
   }

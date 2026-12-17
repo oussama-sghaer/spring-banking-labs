@@ -33,7 +33,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | L13 | Observability: Prometheus, Grafana, OpenTelemetry, ELK | ready to start | |
 | L14 | Cloud: Terraform on Azure AKS, Azure Functions, Ansible, AWS ECS | ready to start | |
 | L15 | Performance: load testing, JFR, virtual threads | ready to start | |
-| L16 | Spring AI: natural-language search over transactions | planned | |
+| L16 | Spring AI: natural-language search over transactions | ready to start | |
 
 ## Run
 

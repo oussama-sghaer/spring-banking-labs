@@ -1,0 +1,16 @@
+server:
+  port: 8096
+
+spring:
+  application:
+    name: l16-spring-ai
+  ai:
+    ollama:
+      base-url: http://localhost:11434          # Ollama in Docker, see EXERCISE "Before you start"
+      chat:
+        options:
+          model: ${L16_MODEL:choose-a-model}    # EXERCISE step 1: a local model with tool calling
+          temperature: 0.0                      # search, not creativity: same question, same filters
+
+l16:
+  today: 2026-12-01                             # "today" for the model and the eval set (synthetic data ends Nov 2026)

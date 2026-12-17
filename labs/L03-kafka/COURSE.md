@@ -110,8 +110,10 @@ DefaultErrorHandler errorHandler(KafkaTemplate<String, String> template) {
 ```
 
 Spring Boot wires a single `DefaultErrorHandler` bean into the listener container. Name the DLT
-explicitly: `DeadLetterPublishingRecoverer` defaults to `<topic>.DLT`, while `@RetryableTopic` uses
-`<topic>-dlt`; mixing them up is a classic "where did my message go" bug. The DLT record keeps the
+explicitly. In Spring Kafka 4.x (Boot 4.2) `DeadLetterPublishingRecoverer` names the dead-letter topic `<topic>-dlt`
+by default (it was `<topic>.DLT` in 3.x). Our contract says `.DLT`, so pass a destination resolver:
+`new DeadLetterPublishingRecoverer(template, (rec, ex) -> new TopicPartition(rec.topic() + ".DLT", -1))`
+(partition -1 lets Kafka choose). Mixing up the two names is a classic "where did my message go" bug. The DLT record keeps the
 original value and gets headers with the exception class and message, which is what an operator needs.
 
 ### 4.4 Idempotency, properly

@@ -10,6 +10,8 @@ a **Spring Integration** flow forwards SMS notifications from RabbitMQ to a JMS 
 
 ## Before you start
 
+- Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
+  `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md`. Finish L03 (you reuse the idea of a dead-letter destination).
 - `docker compose up -d` here starts RabbitMQ (`localhost:5672`, UI http://localhost:15672) and
   Apache Artemis (`localhost:61616`, console http://localhost:8161).

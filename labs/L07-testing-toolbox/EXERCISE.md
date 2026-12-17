@@ -8,6 +8,8 @@ Cucumber scenarios, written in business language, that run the whole Spring Boot
 
 ## Before you start
 
+- Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
+  `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md`. Docker Desktop must be running (Testcontainers starts PostgreSQL 18).
 - Run the checks: `./gradlew :L07-testing-toolbox:test`. 21 checks fail:
   - 7 HTTP checks (`PaymentRulesCheck`): `404`, there is no API yet;

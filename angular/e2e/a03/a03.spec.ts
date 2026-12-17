@@ -44,7 +44,9 @@ test('A03.3 an expired token is refreshed once for concurrent calls, without the
   await signIn(page);
   await expect(page.getByTestId('profile-name')).toHaveText('Celine Schmitt');
   await page.waitForTimeout(3_000);
+  const retried = page.waitForResponse((r) => r.url().endsWith('/api/v1/accounts') && r.status() === 200);
   await page.getByTestId('reload').click();
+  await retried;
   await expect(page.getByTestId('account-count')).toHaveText('2');
   await expect(page.getByTestId('profile-name')).toHaveText('Celine Schmitt');
   expect(withMethod(await requests(request, '/auth/refresh'), 'POST')).toHaveLength(1);

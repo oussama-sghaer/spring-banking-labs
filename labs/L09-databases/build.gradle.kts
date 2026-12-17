@@ -27,9 +27,11 @@ sourceSets {
     test { java.srcDir("checks") }
 }
 
+// SQL Server is optional (its image needs you to accept Microsoft's licence) and off by default.
 // One database at a time saves RAM: ./gradlew :L09-databases:test -Pdb=oracle (postgres, mysql, sqlserver, oracle).
 tasks.test {
     useJUnitPlatform {
-        (findProperty("db") as String?)?.let { includeTags(it) }
+        val db = findProperty("db") as String?
+        if (db != null) includeTags(db) else excludeTags("sqlserver")   // SQL Server is optional: opt in with -Pdb=sqlserver
     }
 }

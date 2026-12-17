@@ -22,16 +22,17 @@ index and record the before/after numbers.
   and `docker pull mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04`. Close other stacks first.
 - **Ports** (compose only; the checks use random ports): PostgreSQL **5438**, MySQL **3306**,
   SQL Server **1433**, Oracle **1521**. `docker compose --profile <db> up -d --wait`, one profile at a time.
-- **SQL Server licence: your decision.** The SQL Server image runs only after you accept Microsoft's
+- **SQL Server is optional (decided 17 Dec 2026: skipped for now, not on the CV).** It is off by
+  default. To try it later: The SQL Server image runs only after you accept Microsoft's
   licence terms (Developer edition: development and test only, not production). Read them on the
   image page https://hub.docker.com/r/microsoft/mssql-server ("License" section). If you accept: create
   `labs/L09-databases/src/test/resources/container-license-acceptance.txt` containing the single line
   `mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04` (that is how Testcontainers records it), and
-  start the compose profile with `MSSQL_ACCEPT_EULA=Y`. Until then the SQL Server checks fail on
-  "Container startup failed". Oracle Free is used under Oracle's Free Use Terms (shown on
+  start the compose profile with `MSSQL_ACCEPT_EULA=Y`. Then run `-Pdb=sqlserver`. Oracle Free is used under Oracle's Free Use Terms (shown on
   https://www.oracle.com/database/free/): read them too.
 - Run the checks one database at a time: `./gradlew :L09-databases:test -Pdb=postgres` (then `mysql`,
-  `sqlserver`, `oracle`). Without `-Pdb` all four run one after the other (several minutes).
+  `oracle`). Without `-Pdb` those three run one after the other (several minutes); SQL Server never runs
+  unless you ask for it with `-Pdb=sqlserver`.
   23 checks: 5 shared per database (20), 1 PL/SQL, 2 `EXPLAIN`.
 
 ## The contract
@@ -67,7 +68,7 @@ must not be a full table scan (`Seq Scan` / `type = ALL`) and must use a seconda
    other index yet. Oracle's V1 also creates `monthly_totals` (end the block with `/`).
 4. Repository with `JdbcClient` (or Spring Data JDBC), dialect switch for pagination, UTC
    `LocalDateTime`, `DuplicateKeyException` → 409. Controller per the contract.
-5. Run `-Pdb=postgres`, then `mysql`, `oracle`, `sqlserver`. Expect all green **except the two
+5. Run `-Pdb=postgres`, then `mysql`, `oracle` (and `sqlserver` only if you opted in). Expect all green **except the two
    `EXPLAIN` checks**: that is the "before" state. Record it.
 6. Load the 1M file into the compose PostgreSQL (and at least one more database), time the
    statement query for a busy account (`ACC-000001`, 7,071 rows) and a quiet one (`ACC-000042`,

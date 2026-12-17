@@ -1,0 +1,21 @@
+# Lab 12 values. The checks install with: helm upgrade --install account-info chart -n l12 --create-namespace --wait
+# and later override config.greeting with --set. Keep the key names the checks use (see EXERCISE.md "Contract").
+
+replicaCount: 2
+
+image:
+  repository: l12-account-info
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent     # the image is loaded into kind with "kind load docker-image", never pulled
+
+service:
+  port: 80                     # the Service port; the container listens on 8080
+
+config:
+  greeting: "Hello from the ConfigMap"   # TODO: reach the app as the environment variable GREETING, through a ConfigMap
+
+secret:
+  # LOCAL DUMMY VALUE, labelled as such. Real secrets never go into values.yaml or git (COURSE.md 5).
+  apiKey: "lab12-dummy-api-key-not-a-secret"   # TODO: a Secret mounted as the file /etc/account-info/secret/api-key
+
+# TODO: resources (requests and limits for cpu and memory), probes, securityContext, autoscaling, podDisruptionBudget.

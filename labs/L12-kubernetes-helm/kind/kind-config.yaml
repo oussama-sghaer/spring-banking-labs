@@ -1,0 +1,15 @@
+# Lab 12 kind cluster (provided): one control plane + two workers, about 1.5 GB of Docker RAM.
+#   kind create cluster --config labs/L12-kubernetes-helm/kind/kind-config.yaml
+#   kind delete cluster --name l12          (always delete it when you are done)
+# Node image = kind v0.33.0's default, pinned by digest (checked 2026-12-17). kind and the node image travel together:
+# if you install another kind version, use the image its release notes list.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: l12
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5

@@ -1,0 +1,4 @@
+account-info {{ .Chart.AppVersion }} installed as release {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+Try it:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "account-info.fullname" . }} 18080:{{ .Values.service.port }}
+  curl http://localhost:18080/api/v1/info

@@ -29,7 +29,7 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | L09 | Oracle/PL-SQL, SQL Server, MySQL, Flyway vs Liquibase, SQL tuning | ready to start | |
 | L10 | API styles: WebFlux, GraphQL, SOAP, Jakarta EE | ready to start | |
 | L11 | CQRS read models with MongoDB and Elasticsearch | ready to start | |
-| L12 | Kubernetes, Helm and OpenShift | planned | |
+| L12 | Kubernetes, Helm and OpenShift | ready to start | |
 | L13 | Observability: Prometheus, Grafana, OpenTelemetry, ELK | planned | |
 | L14 | Cloud: Terraform on Azure AKS, Azure Functions, Ansible, AWS ECS | planned | |
 | L15 | Performance: load testing, JFR, virtual threads | planned | |

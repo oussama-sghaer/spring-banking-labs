@@ -1,0 +1,18 @@
+# Lab 12 workload (provided). Probes: /actuator/health/liveness and /actuator/health/readiness on the app port.
+server:
+  port: 8080
+  shutdown: graceful
+spring:
+  application:
+    name: account-info
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true          # also on by default when Boot detects Kubernetes; explicit so it works on your laptop too
+  endpoints:
+    web:
+      exposure:
+        include: health,info

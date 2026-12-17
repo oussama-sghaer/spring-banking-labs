@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "account-info.fullname" . }}
+  labels:
+    {{- include "account-info.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "account-info.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "account-info.selectorLabels" . | nindent 8 }}
+      # TODO: an annotation with the checksum of the ConfigMap, so "helm upgrade --set config.greeting=..." restarts the pods
+    spec:
+      # TODO: pod securityContext (runAsNonRoot, seccompProfile RuntimeDefault)
+      containers:
+        - name: account-info
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          # TODO: env GREETING from the ConfigMap
+          # TODO: startupProbe, readinessProbe (/actuator/health/readiness), livenessProbe (/actuator/health/liveness)
+          # TODO: resources: requests and limits
+          # TODO: container securityContext (allowPrivilegeEscalation false, readOnlyRootFilesystem true, drop ALL capabilities)
+          # TODO: volumeMounts: the Secret at /etc/account-info/secret (read-only), and a writable /tmp (emptyDir)
+      # TODO: volumes

@@ -35,6 +35,16 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | L15 | Performance: load testing, JFR, virtual threads | ready to start | |
 | L16 | Spring AI: natural-language search over transactions | ready to start | |
 
+### Angular track (workspace `angular/`, one `npm ci` for all five labs)
+
+| # | Lab | Week | Status | Result |
+|---|---|---|---|---|
+| A01 | Angular foundations: signals, RxJS interop, money in minor units, paged and debounced search | 2 | ready to start | |
+| A02 | Typed reactive forms for payments: IBAN, async validation, problem details, idempotency | 3 | planned | |
+| A03 | SPA security: tokens in memory, scoped interceptor, refresh, role guards, XSS, CSP | 4 | planned | |
+| A04 | Real time and state: SSE with reconnect, NgRx SignalStore, optimistic UI | 5 | planned | |
+| A05 | Quality: Testing Library, accessibility, i18n, performance budgets, Lighthouse | 11 | planned | |
+
 ## Run
 
 Requirements: Java 21, Docker Desktop. Each lab's `EXERCISE.md` lists its commands.

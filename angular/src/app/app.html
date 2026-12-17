@@ -1,0 +1,14 @@
+<header class="top">
+  <a routerLink="/" class="brand">Banking UI labs</a>
+  <nav aria-label="Labs">
+    <a routerLink="/a01/accounts">A01 Accounts</a>
+    <a routerLink="/a02/pay">A02 Pay</a>
+    <a routerLink="/a03">A03 Security</a>
+  </nav>
+  @if (auth.user(); as user) {
+    <span data-testid="signed-in-as">{{ user.name }}</span>
+  }
+</header>
+<main id="main">
+  <router-outlet />
+</main>

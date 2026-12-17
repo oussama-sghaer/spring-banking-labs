@@ -1,0 +1,15 @@
+/* Global styles. Lab A05 checks contrast and focus visibility with axe. */
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1b1b1b;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #f4a259;
+  outline-offset: 2px;
+}

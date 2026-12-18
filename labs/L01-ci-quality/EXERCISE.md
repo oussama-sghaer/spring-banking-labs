@@ -8,7 +8,7 @@ the scanner, and fix it. At the end, every push to the repository is built, test
 
 ## Before you start
 
-- Read `COURSE.md`.
+- Read `COURSE.md` and chapters 1 to 4 (`course/`). Chapter 5 belongs to steps 4 and 5.
 - Run the service's own tests: `./gradlew :L01-ci-quality:test --tests '*Test'` (they pass).
 - Run the checks: `./gradlew :L01-ci-quality:test`. 11 checks fail; your job is to make them pass.
 - Optional for step 4: a free NVD API key (https://nvd.nist.gov/developers/request-an-api-key). Keep it

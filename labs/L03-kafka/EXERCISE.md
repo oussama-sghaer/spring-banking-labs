@@ -10,7 +10,8 @@ real-looking events and measure it.
 
 - Ports: this lab and the LedgerFlow stack use the same host ports (8180, 9092). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
-- Read `COURSE.md`.
+- Read `COURSE.md` and chapters 1 to 3 (`course/`). Chapter 4 belongs to steps 4 and 5, chapter 5 to step 6,
+  chapter 6 to step 7. Take your `cafe` package out of `src` first.
 - `docker compose up -d` here starts Kafka on `localhost:9092` and Kafka UI on http://localhost:8085.
 - Run the checks: `./gradlew :L03-kafka:test`. 5 checks fail. They start their own Kafka with
   Testcontainers; the compose one is for you to explore and for step 6.

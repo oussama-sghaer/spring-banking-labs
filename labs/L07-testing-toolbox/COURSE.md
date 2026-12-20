@@ -1,172 +1,63 @@
 # L07 — Testing toolbox (Mockito, Testcontainers, Cucumber): course
 
-> Read this before EXERCISE.md. Time: about 4 hours of reading and trying the examples.
-> Tools: JUnit 6 (Jupiter API), Mockito, Testcontainers 2.0, Cucumber 8.1, Spring Boot 4.2, PostgreSQL 18.
+> Start here. About 3 h 30 in total, with a lot of typing. You need
+> [L01, chapters 1 to 3](../L01-ci-quality/COURSE.md) (Spring basics and your first tests). Docker Desktop must be
+> running from chapter 3.
 
-## 1. Why it exists
+## The story
 
-A bank cannot ship a fee or limit rule "that looked right". A wrong fee is charged to thousands of
-customers before anyone notices; a missing limit is a fraud loss; and auditors ask how a rule was
-verified. Banks therefore test at several levels, and job postings name the tools: JUnit, Mockito,
-Testcontainers, Cucumber/BDD, TDD.
+A bank changes the rule for a fee. The change is one line. If it is wrong, thousands of customers pay the wrong
+fee before anybody notices, and an auditor asks: "How did you check this?" The answer "I tried it once" is
+expensive.
 
-- **Unit tests with Mockito** check the business rule alone, in milliseconds, with the database
-  replaced by a mock. You run them hundreds of times a day.
-- **Integration tests with Testcontainers** check what a mock cannot: your SQL, your migration, your
-  transaction boundaries, against the **same database engine as production**, started in Docker.
-  H2 "in PostgreSQL mode" lies about types, functions and locking.
-- **BDD with Cucumber** writes the rules as scenarios a business analyst or a compliance officer can
-  read and sign ("Given... When... Then..."). The same text is executed against the running app, so
-  the specification cannot drift away from the code.
+So banks test on three levels. The rule alone, in milliseconds. The SQL, against a real database. And the
+whole application, with examples that a person from the business can read and sign. This lab gives you one tool
+for each level, and the judgement to choose.
 
-## 2. Vocabulary
+You learn all of it first in a café with a loyalty card. Then you build the bank's version alone.
 
-| Term | Meaning |
+## The chapters
+
+| # | Chapter | After it you can | Time |
+|---|---|---|---|
+| 1 | [Which test for which question?](course/01-which-test.md) | Choose the cheapest test that finds the mistake | 25 min |
+| 2 | [Red, green, refactor, with Mockito](course/02-tdd-and-mockito.md) | Work test-first, and replace a dependency | 55 min |
+| | *Do steps 1 and 2 of [EXERCISE.md](EXERCISE.md)* | | |
+| 3 | [A real database, please](course/03-a-real-database.md) | Test your SQL with Testcontainers and `@JdbcTest` | 45 min |
+| | *Do steps 3 to 5* | | |
+| 4 | [Scenarios that the owner can read](course/04-scenarios-with-cucumber.md) | Write Gherkin and connect it to a running app | 50 min |
+| | *Do step 6* | | |
+| 5 | [A suite that people trust](course/05-a-suite-people-trust.md) | Keep a suite fast and honest | 25 min |
+| | *Do step 7 and the measurements* | | |
+
+You can also finish all the chapters first, and then do the whole exercise.
+
+## How to use it
+
+- **Type the café code**, do not copy it. Your fingers remember things your eyes skip.
+- **See every test red once.** If you skip that, you have only practised typing.
+- **Predict first.** Answer every question before you open the hidden part.
+- **Delete everything that belongs to the café before the exercise**: both `cafe` packages,
+  `src/test/resources/cafe` and `V1__coffee.sql`. The checks look for your tests in every package, so the café
+  could turn a check green that you have not earned.
+- The café never shows the bank's solution. Where the bank is different, the chapter tells you *what* is
+  different and leaves the *how* to you.
+
+## When you are stuck in the exercise
+
+| Symptom | Go to |
 |---|---|
-| Test pyramid | Many fast unit tests, fewer integration tests, few end-to-end tests |
-| SUT | System under test: the class or service you are checking |
-| Test double | Anything that replaces a real dependency: dummy, stub, fake, mock, spy |
-| Stub | Returns canned answers (`when(...).thenReturn(...)`) |
-| Mock | A double you also **verify** interactions on (`verify(...)`) |
-| Spy | A real object with some methods stubbed. Use rarely |
-| `@Mock` / `@InjectMocks` | Mockito annotations, activated by `@ExtendWith(MockitoExtension.class)` |
-| `@MockitoBean` | Spring Boot: replace a bean in the application context by a Mockito mock (was `@MockBean`) |
-| Strict stubs | Mockito fails a test that stubs something it never uses (`UnnecessaryStubbingException`) |
-| Testcontainers | Library that starts throwaway Docker containers from a test |
-| Singleton container | One container started in a static block, shared by every test class in the JVM |
-| Ryuk | Testcontainers' sidecar that removes containers when the JVM exits |
-| `@DynamicPropertySource` | Injects the container's random port/URL into Spring properties |
-| `@ServiceConnection` | Spring Boot alternative: derives connection details from the container itself |
-| Test slice | `@JdbcTest`, `@DataJpaTest`, `@WebMvcTest`: starts only one layer of the app |
-| Gherkin | The Given/When/Then language of `.feature` files |
-| Step definition (glue) | Java method bound to a Gherkin step by a Cucumber expression |
-| Cucumber expression | `they send {bigdecimal} EUR by {word}`: typed placeholders, simpler than regex |
-| Scenario Outline / Examples | One scenario run once per row of a table |
-| `Rule:` | Gherkin keyword that groups the scenarios illustrating one business rule |
+| `UnnecessaryStubbingException` or `PotentialStubbingProblem` | Chapter 2, section 2.6 |
+| A test is green in the morning and red in the evening | Chapter 2, section 2.5 |
+| `Result value is null but no null value expected` | Chapter 3, section 3.5 |
+| `Found more than one migration with version 1` | Chapter 3, section 3.7 |
+| `PaymentFeaturesCheck > initializationError` when you run one test | Chapter 2, the setup at the top |
+| Payments of 23:59:59 are in the wrong day | Chapter 3, section 3.6 |
+| `Please annotate a glue class with some context configuration` | Chapter 4, section 4.7 |
+| A scenario is green alone and red together with the others | Chapter 4, section 4.6 |
+| Spring starts again and again | Chapter 5, section 5.1 |
 
-## 3. How it works
-
-```mermaid
-flowchart TB
-    subgraph Unit["Unit test (ms) - Mockito"]
-        T1[FeeAndLimitServiceTest] --> S1[FeeAndLimitService]
-        S1 -.-> M1[(mock PaymentRepository)]
-    end
-    subgraph Slice["Repository test (s) - Testcontainers"]
-        T2[PaymentRepositoryTest @JdbcTest] --> R2[PaymentRepository] --> P2[(PostgreSQL 18 in Docker)]
-    end
-    subgraph BDD["Scenario (s) - Cucumber + Spring"]
-        F[payment_limits.feature] --> G[PaymentSteps glue] -->|HTTP| A[whole Spring Boot app] --> P3[(same PostgreSQL)]
-    end
-```
-
-The JUnit Platform runs everything: Jupiter runs your JUnit tests, the **Suite** engine runs
-`PaymentFeaturesCheck`, which hands `features/payments` to the **Cucumber engine**. Cucumber-Spring
-starts the Spring context once from the single `@CucumberContextConfiguration` class and creates a
-fresh instance of each step-definition class per scenario (scenario state stays in fields).
-
-## 4. Annotated examples
-
-### 4.1 A Mockito unit test
-
-```java
-@ExtendWith(MockitoExtension.class)            // creates the @Mock fields, strict stubs on
-class FeeAndLimitServiceTest {
-
-    @Mock PaymentRepository repository;         // no database, no Spring
-    Clock clock = Clock.fixed(Instant.parse("2027-01-11T10:00:00Z"), ZoneOffset.UTC);  // time is an input
-
-    @Test
-    void should_reject_payment_crossing_the_daily_limit() {
-        when(repository.sumAcceptedOn("ACC-1", LocalDate.of(2027, 1, 11))).thenReturn(4_500_000L);   // stub
-        var service = new FeeAndLimitService(repository, clock);
-
-        Decision d = service.decide(new PaymentRequest("ACC-1", "ACC-2", 500_001L, "EUR", Scheme.SEPA));
-
-        assertThat(d.reason()).isEqualTo("DAILY_LIMIT");
-    }
-
-    @Test
-    void should_not_read_the_database_when_the_instant_cap_already_rejects() {
-        new FeeAndLimitService(repository, clock).decide(new PaymentRequest("ACC-1", "ACC-2", 1_500_001L, "EUR", Scheme.INSTANT));
-        verifyNoInteractions(repository);        // mock: we verify an interaction (here: none)
-    }
-}
-```
-
-Inject a `Clock`, never call `LocalDate.now()` inside the rule: a test at 23:59 must not fail at 00:01.
-
-### 4.2 The Testcontainers base class (provided in `checks/`)
-
-```java
-public abstract class PostgresTestBase {
-    protected static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:18.7-alpine");
-    static { POSTGRES.start(); }                // once per JVM; Ryuk cleans up
-
-    @DynamicPropertySource
-    static void postgresProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);   // random host port
-        ...
-    }
-}
-```
-
-Why not `@Testcontainers` + `@Container` on every class? That restarts PostgreSQL per class and
-breaks Spring's cached context (the cached context still points at the stopped container).
-
-### 4.3 A repository test on a real database
-
-```java
-@JdbcTest                                                     // DataSource, JdbcClient, Flyway, rollback after each test
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)   // keep OUR PostgreSQL
-@Import(PaymentRepository.class)
-class PaymentRepositoryTest extends PostgresTestBase {
-    @Autowired PaymentRepository repository;
-
-    @Test
-    void should_sum_only_accepted_payments_of_the_day() { ... 23:59:59 counts, 00:00:00 next day does not ... }
-}
-```
-
-### 4.4 Gherkin and glue
-
-```gherkin
-Rule: a debtor account sends at most 50,000.00 EUR per day, counting only accepted payments
-  Scenario: the payment that crosses the daily limit is rejected
-    Given a customer account that already sent 45000.00 EUR today
-    When they send 5000.01 EUR by SEPA
-    Then the payment is rejected with reason "DAILY_LIMIT"
-```
-
-```java
-@CucumberContextConfiguration
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-public class CucumberSpringConfig extends PostgresTestBase { }      // exactly one per glue path
-
-public class PaymentSteps {                                          // new instance per scenario
-    @Value("${local.server.port}") int port;
-    private HttpResponse<String> last;
-
-    @When("they send {bigdecimal} EUR by {word}")
-    public void they_send(BigDecimal eur, String scheme) throws Exception {
-        last = post(eur.movePointRight(2).longValueExact(), scheme);  // amounts as minor units, never double
-    }
-}
-```
-
-## 5. Common mistakes
-
-- **Mocking what you own and then testing the mock.** If the test only checks that `when` returned what you told it, it tests nothing.
-- **Mocking the database to test SQL.** A mock cannot tell you the `where` clause is wrong. That is the repository test's job.
-- **H2 instead of the real engine.** Different types, functions and locking; green tests, red production.
-- **`@SpringBootTest` everywhere.** Slow suites people stop running. Use the lowest level that can catch the bug.
-- **One container per test class** with `@Container`: slow, and breaks Spring's context cache.
-- **Scenarios that describe clicks** ("When I click the blue button") instead of business behaviour.
-- **Two `@CucumberContextConfiguration` classes** in the glue path: Cucumber refuses to start.
-- **Shared state between scenarios** (static fields, same account in every scenario): order-dependent tests.
-- **`double` for money** in step definitions: use `BigDecimal` and minor units.
-
-## 6. Interview questions
+## Interview questions
 
 1. **Mock vs stub?** A stub gives answers; a mock is also verified for interactions. Mockito objects can play both roles.
 2. **When would you not use a mock?** For value objects, for the code under test itself, and for the database when the SQL is what you are testing.
@@ -179,7 +70,7 @@ public class PaymentSteps {                                          // new inst
 9. **How does Cucumber get Spring beans into step definitions?** cucumber-spring starts the context from the `@CucumberContextConfiguration` class and autowires glue classes, one instance per scenario.
 10. **What is TDD's cycle?** Red (a failing test), green (the simplest code that passes), refactor (clean up with the test as safety net).
 
-## 7. Further reading (in this order)
+## Further reading (in this order)
 
 1. Spring Boot reference, "Testing": https://docs.spring.io/spring-boot/reference/testing/index.html
 2. Mockito javadoc (the main documentation): https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html

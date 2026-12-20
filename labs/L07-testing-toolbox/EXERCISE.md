@@ -10,7 +10,9 @@ Cucumber scenarios, written in business language, that run the whole Spring Boot
 
 - Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
-- Read `COURSE.md`. Docker Desktop must be running (Testcontainers starts PostgreSQL 18).
+- Read `COURSE.md` and chapters 1 and 2 (`course/`). Chapter 3 belongs to steps 3 to 5, chapter 4 to step 6,
+  chapter 5 to step 7. Delete your café files first (the list is in `COURSE.md`).
+- Docker Desktop must be running (Testcontainers starts PostgreSQL 18).
 - Run the checks: `./gradlew :L07-testing-toolbox:test`. 21 checks fail:
   - 7 HTTP checks (`PaymentRulesCheck`): `404`, there is no API yet;
   - 3 technique checks (`TestingTechniquesCheck`): your Mockito, repository and Cucumber tests do not exist yet;
@@ -65,8 +67,8 @@ one row per `POST` that returned `201`.
    database is read.
 3. `V1__payment.sql`, then the repository (`JdbcClient` is enough): `save`, `findById`, and
    `sumAcceptedOn(debtorAccount, LocalDate)`.
-4. Write the repository test: `@JdbcTest`, `@AutoConfigureTestDatabase(replace = NONE)` (otherwise
-   Spring tries to swap in an embedded database you do not have), `@Import` your repository, extend
+4. Write the repository test: `@JdbcTest`, `@AutoConfigureTestDatabase(replace = NONE)` (it says
+   clearly: keep my PostgreSQL, no embedded database), `@Import` your repository, extend
    `PostgresTestBase`. Cover the day boundary (23:59:59 counts, 00:00 the next day does not) and that
    rejected payments are not summed.
 5. The controller: validation with Bean Validation, `201`/`400`/`404` as in the contract.

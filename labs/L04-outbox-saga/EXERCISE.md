@@ -10,7 +10,8 @@ outbox. Then prove it survives crashes and duplicates.
 
 - Ports: this lab and the LedgerFlow stack use the same host ports (8180, 9092). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
-- Read `COURSE.md`. Finish L03 first (you reuse its Kafka knowledge).
+- Read `COURSE.md` and its chapters (`course/`), then clean up the café as described there. Finish L03 first
+  (you reuse its Kafka knowledge).
 - `docker compose up -d` here starts PostgreSQL on `localhost:5433`, Kafka on `localhost:9092` and
   Kafka UI on http://localhost:8085.
 - Run the checks: `./gradlew :L04-outbox-saga:test`. 7 checks fail (404). They start their own

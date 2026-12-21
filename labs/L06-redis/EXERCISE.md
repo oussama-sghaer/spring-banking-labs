@@ -10,7 +10,8 @@ deposit safe. Then measure what the cache buys you.
 
 - Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
-- Read `COURSE.md`. Docker Desktop must be running.
+- Read `COURSE.md` and its chapters (`course/`), then clean up the café as described there. Docker Desktop must
+  be running.
 - `docker compose up -d` here starts PostgreSQL on `localhost:5435` and Redis on `localhost:6379`.
 - Run the checks: `./gradlew :L06-redis:test`. 11 checks fail. They start their own PostgreSQL and
   Redis with Testcontainers, insert accounts straight into PostgreSQL (as the core banking system

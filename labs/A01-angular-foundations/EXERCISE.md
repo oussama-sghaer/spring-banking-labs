@@ -8,6 +8,8 @@ explicit loading, error and empty states.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
+
 ```bash
 cd angular
 npm ci                      # once for all Angular labs
@@ -46,6 +48,7 @@ size, items }`. Models in `src/app/core/models.ts`, base URL from the `API_BASE_
 
 - [ ] `npm run check:a01` prints `unit specs PASS, browser checks PASS`.
 - [ ] `labs/A01-angular-foundations/README.md` explains your state model and why `switchMap`, with a screenshot.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

@@ -8,6 +8,7 @@ Cucumber scenarios, written in business language, that run the whole Spring Boot
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md` and chapters 1 and 2 (`course/`). Chapter 3 belongs to steps 3 to 5, chapter 4 to step 6,
@@ -84,6 +85,7 @@ one row per `POST` that returned `201`.
 - [ ] `README.md` in this folder explains in your words: what you mocked and why not the database,
       why the repository test needs a real PostgreSQL, and what the Gherkin scenarios give a
       business analyst that JUnit tests do not.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

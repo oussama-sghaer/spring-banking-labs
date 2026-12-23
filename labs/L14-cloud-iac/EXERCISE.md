@@ -10,6 +10,7 @@ optional, paid stretch you decide on.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Tools (exact versions checked 2026-12-17): Terraform 1.15 or newer (`winget install Hashicorp.Terraform`;
   latest 1.17.3), Docker Desktop. The Ansible tools run in the official container
   `ghcr.io/ansible/community-ansible-dev-tools:v26.11.1` (ansible-core 2.22.0, ansible-lint 26.11.1), so nothing
@@ -80,6 +81,7 @@ restart there (`ansible_facts.service_mgr`).
       workload identity beats a secret, Flex Consumption vs Fargate vs AKS for a small job, and what makes the
       role idempotent.
 - [ ] If you applied anything: the destroy output, and the empty resource group or cluster list as proof.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

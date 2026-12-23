@@ -10,6 +10,7 @@ a `$jsonSchema` validator, an aggregation pipeline, explicit Elasticsearch mappi
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: app **8088**, MongoDB **27017**, Elasticsearch **9200**, Kibana **5601** (optional profile),
   all bound to 127.0.0.1. The checks start their own MongoDB and Elasticsearch with Testcontainers.
 - RAM: MongoDB 512 MB + Elasticsearch 1 GB (heap 512 MB) ≈ 1.5 GB, + Kibana 1 GB if you start it,
@@ -89,6 +90,7 @@ document id = line id.
       Elasticsearch is not the source of truth for a balance; and one paragraph on how you modelled
       the documents (what you embedded, what you referenced, and why a statement is not an array
       inside the account document).
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

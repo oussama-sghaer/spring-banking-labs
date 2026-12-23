@@ -10,6 +10,7 @@ a **Spring Integration** flow forwards SMS notifications from RabbitMQ to a JMS 
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md`. Finish L03 (you reuse the idea of a dead-letter destination).
@@ -69,6 +70,7 @@ goes back to the queue, and after 3 redeliveries **RabbitMQ** moves it to the DL
 - [ ] `README.md` in this folder explains in your words: topic vs fanout vs direct, why the
       redelivery limit belongs to the broker (quorum queue) and not to a counter in your code, and
       when you would pick JMS/Artemis, RabbitMQ or Kafka in a bank.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

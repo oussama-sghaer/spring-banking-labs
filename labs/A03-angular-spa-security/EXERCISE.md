@@ -8,6 +8,8 @@ redirect elsewhere, hostile text stays text, and a strict CSP is sent and respec
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
+
 ```bash
 cd angular
 npm run check:a03           # 5 unit specs + 9 browser checks; all fail on the provided code
@@ -56,6 +58,7 @@ checks: `tokenTtlSeconds` and `refreshFails` in `POST http://localhost:3000/__mo
 - [ ] `npm run check:a03` prints `unit specs PASS, browser checks PASS`.
 - [ ] README: the six problems with your fix for each, the CSP you send, and the token-storage trade-off you chose
       (memory vs BFF) with one sentence on what LedgerFlow does.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

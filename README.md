@@ -14,6 +14,9 @@ Each lab has a short course, an exercise, ready-made banking data, automated che
 | `checks/` | Tests that fail until the exercise is done |
 | `README.md` | My results, measurements and what I learned |
 
+How I work on each lab (branch, small commits, pull request, green pipeline):
+[docs/WAY-OF-WORKING.md](docs/WAY-OF-WORKING.md).
+
 ## Progress
 
 | # | Lab | Status | Result |

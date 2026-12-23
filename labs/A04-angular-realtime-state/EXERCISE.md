@@ -8,6 +8,8 @@ optimistically with an honest rollback, and never leaves a connection open.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
+
 ```bash
 cd angular
 npm run check:a04           # 6 unit specs + 5 browser checks; all fail on the provided code
@@ -43,6 +45,7 @@ To try it by hand, create a payment in the A02 form (or with the request in `e2e
 
 - [ ] `npm run check:a04` prints `unit specs PASS, browser checks PASS`.
 - [ ] README: the sequence diagram of your reconnect, why a ticket, and what the user sees during a rollback.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

@@ -8,6 +8,8 @@ production CSP.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
+
 ```bash
 cd angular
 npm run check:a05     # three parts: coverage, production build, browser checks; all fail on the provided code
@@ -45,6 +47,7 @@ npm run check:a05     # three parts: coverage, production build, browser checks;
 - [ ] `npm run check:a05` prints `coverage PASS, production build PASS, browser checks PASS`.
 - [ ] README: your coverage per lab, the initial bundle size and the largest lazy chunk, a screenshot of the French
       build, and what you found with a screen reader that axe did not.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

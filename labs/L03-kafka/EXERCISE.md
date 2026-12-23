@@ -8,6 +8,7 @@ real-looking events and measure it.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: this lab and the LedgerFlow stack use the same host ports (8180, 9092). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md` and chapters 1 to 3 (`course/`). Chapter 4 belongs to steps 4 and 5, chapter 5 to step 6,
@@ -46,6 +47,7 @@ Rules: `amountMinor` must be > 0, otherwise rejected. The same `paymentId` is an
 - [ ] `./gradlew :L03-kafka:test` passes: 5 checks, 0 failures.
 - [ ] After the replay: `payments.booked` holds 9,775 records, `payments.rejected` 25,
       `payments.requested.DLT` 5, and the 200 duplicates produced nothing.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

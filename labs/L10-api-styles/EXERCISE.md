@@ -8,6 +8,7 @@ for GraphQL, a contract-first SOAP service with Spring-WS, and a JAX-RS resource
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: reactive app **8086**, SOAP app **8087**, Open Liberty **9086** (compose, container port 9080).
   The checks use random ports and their own Liberty container. None of them clash with the LedgerFlow
   stack (8080–8085, 8180).
@@ -84,6 +85,7 @@ root `/ledger`):
       response, error), what the reactive version buys you here and what it does not, why the GraphQL
       `transactions` field is not an N+1 problem with ten accounts but would be with 10,000, and
       what Liberty's `featureManager` does that Spring Boot does with starters.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

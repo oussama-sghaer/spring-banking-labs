@@ -10,6 +10,7 @@ differently.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Tools (install once, exact versions checked 2026-12-17):
   `winget install Kubernetes.kind --version 0.33.0` and `winget install Helm.Helm --version 4.3.3`
   (if winget does not list that exact version yet, take the newest and note it in README.md).
@@ -96,6 +97,7 @@ and expects it to leave the Service endpoints without a restart, then breaks its
       annotation does, and three differences you saw on OpenShift (random UID, Routes, SCC).
 - [ ] OpenShift screenshot or the reason it could not be done (no account yet).
 - [ ] `kind delete cluster --name l12` when done.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

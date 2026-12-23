@@ -9,6 +9,7 @@ together by the same trace id.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports (all on 127.0.0.1): app **8093**, Prometheus **9090**, Grafana **3000** (admin/admin, local
   dummy), Jaeger UI **16686**, OTLP **4317/4318** (Collector), Elasticsearch **9202**, Logstash
   **9600**, Kibana **5601** (optional profile). None clash with the LedgerFlow stacks.
@@ -89,6 +90,7 @@ whose expression uses `ledgerflow_payments_total` and `outcome="rejected"`.
       from the payment to the FX call (`traceparent`), why the Collector sits between app and Jaeger,
       and what high-cardinality labels would do to Prometheus (never `paymentId` as a tag).
 - [ ] A Grafana screenshot (both panels) and a Jaeger screenshot of one trace in README.md.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

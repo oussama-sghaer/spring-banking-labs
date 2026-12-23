@@ -8,6 +8,7 @@ were built with. Then crash it in the middle and restart it, and feed it a trunc
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: PostgreSQL on host port **5436** (`docker compose up -d` here). The checks start their own
   PostgreSQL with Testcontainers on a random port. Nothing else.
 - RAM: about 256 MB for the compose PostgreSQL, about 1 GB more while the checks run (JVM + container).
@@ -92,6 +93,7 @@ ACC-000038 March) with a trigger, then drops the trigger and restarts. So do not
 - [ ] `README.md` in this folder explains in your words: what a `JobInstance` is and why `runId`
       must not be random, what exactly is saved after each chunk, why the truncated file is
       rejected before the chunk step and not skipped entry by entry, and JAXB vs Prowide for you.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

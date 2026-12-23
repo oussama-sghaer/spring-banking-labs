@@ -8,6 +8,8 @@ server's problem details onto fields, and can be retried after a failure without
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
+
 ```bash
 cd angular
 npm run check:a02           # 8 unit specs + 8 browser checks; all fail on the provided code
@@ -44,6 +46,7 @@ A01 must be done (`parseMoney`, `formatMoney`). The mock customer `celine` is si
 
 - [ ] `npm run check:a02` prints `unit specs PASS, browser checks PASS`.
 - [ ] README: the state diagram of your form, how the key is reused, and a screenshot of an error.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

@@ -8,6 +8,7 @@ outbox. Then prove it survives crashes and duplicates.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: this lab and the LedgerFlow stack use the same host ports (8180, 9092). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md` and its chapters (`course/`), then clean up the café as described there. Finish L03 first
@@ -58,6 +59,7 @@ outbox. Then prove it survives crashes and duplicates.
 - [ ] `./gradlew :L04-outbox-saga:test` passes: 7 checks, 0 failures.
 - [ ] `README.md` in this folder explains in your words: the dual-write problem, why the relay gives
       at-least-once, and why REFUND is not a rollback.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

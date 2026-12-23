@@ -8,6 +8,7 @@ before the model is called, and an eval score of at least 80 % on the provided e
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - **Ollama in Docker** (`ollama/ollama:0.40.23`, checked on 2026-12-17; CPU works, slowly):
 
   ```bash
@@ -64,6 +65,7 @@ before the model is called, and an eval score of at least 80 % on the provided e
 - [ ] `eval/results.json` committed, score ≥ 0.8, with the model named.
 - [ ] `README.md` explains in your words: why the account is not a tool parameter, what your guard can miss,
       and what you changed to raise the eval score (before/after).
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

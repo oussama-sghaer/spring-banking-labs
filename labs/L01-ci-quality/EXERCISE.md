@@ -8,6 +8,7 @@ the scanner, and fix it. At the end, every push to the repository is built, test
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Read `COURSE.md` and chapters 1 to 4 (`course/`). Chapter 5 belongs to steps 4 and 5.
 - Run the service's own tests: `./gradlew :L01-ci-quality:test --tests '*Test'` (they pass).
 - Run the checks: `./gradlew :L01-ci-quality:test`. 11 checks fail; your job is to make them pass.
@@ -40,13 +41,19 @@ the scanner, and fix it. At the end, every push to the repository is built, test
    local SonarQube (My Account → Security), then run
    `./gradlew :L01-ci-quality:test :L01-ci-quality:jacocoTestReport :L01-ci-quality:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<token>`
    (token in your terminal only, never in a file). Look at the dashboard. Checks: `QualityGateCheck`.
-6. Push to GitHub and confirm the workflow runs green in the Actions tab.
+6. **GitHub** — merge your pull request when the workflow is green, and see it run again on `main`.
+
+**For this lab, use one branch for all the steps** (`chore/l01-ci`), and open the pull request already after
+step 1. Commit and push after each step, and watch the run. It stays **red until step 5**: the `build` task also
+runs this lab's checks, and they wait for all the steps. Look at *which* checks are still red, not only at the
+color. Before the first push, make `gradlew` executable ("When the pipeline is red" in the way of working).
 
 ## Done when
 
 - [ ] `./gradlew :L01-ci-quality:test` passes: 17 tests, 0 failures.
 - [ ] The GitHub Actions run is green on your repository.
 - [ ] `README.md` in this folder has your results (fill the template).
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

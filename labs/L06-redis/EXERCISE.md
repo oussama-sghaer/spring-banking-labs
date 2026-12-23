@@ -8,6 +8,7 @@ deposit safe. Then measure what the cache buys you.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Ports: this lab and the LedgerFlow stack share host ports (5432–5434, 6379, 8180, 9092, 5672). Run
   `docker compose down` in the other one first, or `up` fails with "port is already allocated".
 - Read `COURSE.md` and its chapters (`course/`), then clean up the café as described there. Docker Desktop must
@@ -70,6 +71,7 @@ nullable or with defaults, because the checks insert `(id, balance_minor)` only.
 - [ ] `README.md` in this folder explains in your words: why the cache is evicted after the
       database commit (and what happens if Redis is down at that moment), why `SET NX` and not
       `GET` then `SET`, and why the idempotency keys must not live in an instance that evicts keys.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

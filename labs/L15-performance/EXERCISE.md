@@ -9,6 +9,7 @@ Record the before/after numbers; they go on your CV.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - Docker Desktop running (k6 runs in `grafana/k6:2.4.0`, checked 2026-12-17). Pull it once:
   `docker pull grafana/k6:2.4.0`.
 - Optional: JDK Mission Control to open `.jfr` files (the `jfr` command-line tool ships with the JDK).
@@ -61,6 +62,7 @@ Record the before/after numbers; they go on your CV.
 - [ ] `README.md` has the before/after table and explains in your words: open vs closed model, Little's law for
       this service, why virtual threads first made it slower, and what JFR showed (event and stack).
 - [ ] The report endpoint's two problems named, fixed, and measured.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

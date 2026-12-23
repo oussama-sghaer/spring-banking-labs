@@ -9,6 +9,7 @@ index and record the before/after numbers.
 
 ## Before you start
 
+- Work on a branch, with a pull request at the end: [way of working](../../docs/WAY-OF-WORKING.md).
 - **RAM** (the checks close each database before starting the next one):
 
   | Database | Image (checked 2026-12-17) | RAM | First start |
@@ -85,6 +86,7 @@ must not be a full table scan (`Seq Scan` / `type = ALL`) and must use a seconda
 - [ ] `README.md` holds the before/after table (below) and explains in your words: the four type
       differences that broke a test, why the index columns are in that order, Flyway vs Liquibase
       after doing both.
+- [ ] Merged into `main` through your own pull request.
 
 ## Measure and record (README.md)
 

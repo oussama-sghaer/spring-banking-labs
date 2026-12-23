@@ -89,8 +89,9 @@ For GitLab, use the pipeline editor on its web page. For Jenkins, use *Replay* o
 `./gradlew: Permission denied` means that Git does not know that the file is a program. Repair it once:
 
 ```powershell
+# Nothing else may be staged (check with "git status")
 git update-index --chmod=+x gradlew
-git commit -m "chore: make gradlew executable" -- gradlew
+git commit -m "chore: make gradlew executable"
 ```
 
 ## Your pipeline grows with you

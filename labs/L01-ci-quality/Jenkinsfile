@@ -1,0 +1,15 @@
+pipeline {
+    agent {
+        docker { image 'eclipse-temurin:21.0.13_9-jdk-noble'}
+    }
+    environment {
+            GRADLE_USER_HOME = "${WORKSPACE}/.gradle"
+        }
+    stages {
+        stage('Build') { steps { sh './gradlew :L01-ci-quality:assemble' }}
+        stage('Test') { steps { sh './gradlew :L01-ci-quality:test' }}
+        stage('Quality') { steps { sh './gradlew :L01-ci-quality:dependencyCheckAnalyze' }}
+    }
+    post { always { junit '**/build/test-results/test/*.xml'}}
+
+}

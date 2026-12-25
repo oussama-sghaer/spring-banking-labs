@@ -1,0 +1,26 @@
+default:
+ image: eclipse-temurin:21.0.13_9-jdk-noble
+ cache:
+   key: gradle
+   paths:
+     - .gradle/wrapper
+     - .gradle/caches
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+stages:
+  - build
+  - test
+  - quality
+build-app:
+  stage: build
+  script: ./gradlew :L01-ci-quality:assemble
+unit-test:
+  stage: test
+  script: ./gradlew :L01-ci-quality:test
+  artifacts:
+    when: always
+    reports:
+      junit: "**/build/test-results/test/*.xml"
+dependency-scan:
+  stage: quality
+  script: ./gradlew :L01-ci-quality:dependencyCheckAnalyze
